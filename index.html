@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Marías</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/story.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/register.js" defer></script>
+  <script src="js/intro.js" defer></script>
+</head>
+<body>
+  <!-- intro screen -->
+  <div id="intro" class="intro">
+    <div class="intro-head">
+      <span class="label">Lotería del</span>
+      <p class="intro-title">Hotel Marías</p>
+      <span class="label intro-date">Ciudad de México · 12 · 10 · 1968</span>
+    </div>
+
+    <div class="intro-deck" aria-hidden="true">
+      <div class="intro-track"></div>
+    </div>
+
+    <div class="intro-foot">
+      <p class="intro-sub">A murder mystery played as a game of Lotería</p>
+      <button id="intro-enter" class="ticket">Entrar</button>
+    </div>
+  </div>
+
+  <!-- inert until the intro is done -->
+  <main inert>
+    <header class="sheet-top">
+      <h1 class="title">
+        <span class="title-small">Lotería del</span>
+        Hotel Marías
+      </h1>
+      <div class="clock">
+        <span class="label">Hora</span>
+        <span id="clock">7:15 pm</span>
+      </div>
+    </header>
+
+    <section id="caller">
+      <p id="caller-label" class="label">El cantor</p>
+      <p id="caller-text">Sit down, the game is about to start</p>
+      <div class="caller-bottom">
+        <p id="suspect-count" class="label"></p>
+        <div class="buttons">
+          <button id="next" class="ticket">Continue Story</button>
+          <button id="register-open" class="ticket ticket-paper">Guest register</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tabla-area">
+      <div id="tabla"></div>
+      <!-- shows up when there's a line -->
+      <button id="loteria" class="ticket" hidden>¡Lotería!</button>
+    </section>
+
+    <footer class="sheet-bottom label">
+      <span>Sábado 12 de octubre de 1968</span>
+      <span>Ciudad de México</span>
+    </footer>
+  </main>
+
+  <!-- guest register -->
+  <dialog id="register" aria-labelledby="register-title">
+    <div class="register-top">
+      <div>
+        <span class="label">Hotel Marías · Recepción</span>
+        <h2 id="register-title" class="register-title">Registro de huéspedes</h2>
+      </div>
+      <button id="register-close" class="register-close" aria-label="Close the register">×</button>
+    </div>
+
+    <div class="register-tabs" role="tablist">
+      <button id="tab-guests" class="label active" role="tab" aria-selected="true">Guests</button>
+      <button id="tab-timeline" class="label" role="tab" aria-selected="false">Timeline</button>
+    </div>
+
+    <div class="register-body">
+      <div id="register-guests"></div>
+      <div id="register-timeline" hidden></div>
+    </div>
+  </dialog>
+</body>
+</html>

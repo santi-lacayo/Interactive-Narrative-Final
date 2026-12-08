@@ -1,0 +1,963 @@
+/* ---------- Palette ---------- */
+
+:root {
+  --paper: #f3ead8;
+  --ink: #1d1a17;
+
+  /* only red is used, the others are here just in case */
+  --red: #d80f0f;
+  --orange: #f39200;
+  --green: #0e7639;
+
+  --magenta: #e6007e;
+  --turquoise: #00a19a;
+  --yellow: #ffc20e;
+
+  /* key cursor. "4 4" is the tip of the key */
+  --key: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23f3ead8' stroke-width='5'%3E%3Cpath d='M4 4L20.2 20.2M6.6 6.6L3.4 9.8M3.4 9.8L5.4 11.8M9.8 9.8L7.2 12.4M16.6 19.4L19.4 16.6'/%3E%3Ccircle cx='24' cy='24' r='4.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4.6' fill='%23d80f0f'/%3E%3Cg stroke='%231d1a17' stroke-width='2.2'%3E%3Cpath d='M4 4L20.2 20.2M6.6 6.6L3.4 9.8M3.4 9.8L5.4 11.8M9.8 9.8L7.2 12.4M16.6 19.4L19.4 16.6'/%3E%3Ccircle cx='24' cy='24' r='4.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='1.5' fill='%23f3ead8'/%3E%3C/g%3E%3C/svg%3E") 4 4, auto;
+  --key-click: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg stroke='%23f3ead8' stroke-width='5'%3E%3Cpath d='M4 4L20.2 20.2M6.6 6.6L3.4 9.8M3.4 9.8L5.4 11.8M9.8 9.8L7.2 12.4M16.6 19.4L19.4 16.6'/%3E%3Ccircle cx='24' cy='24' r='4.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='4.6' fill='%231d1a17'/%3E%3Cg stroke='%23d80f0f' stroke-width='2.2'%3E%3Cpath d='M4 4L20.2 20.2M6.6 6.6L3.4 9.8M3.4 9.8L5.4 11.8M9.8 9.8L7.2 12.4M16.6 19.4L19.4 16.6'/%3E%3Ccircle cx='24' cy='24' r='4.6'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='1.5' fill='%23f3ead8'/%3E%3C/g%3E%3C/svg%3E") 4 4, pointer;
+}
+
+/* ---------- Page ---------- */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Jost", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  cursor: var(--key);
+}
+
+/* red key over things you can click */
+button,
+.card.flipped {
+  cursor: var(--key-click);
+}
+
+button:disabled,
+#register::backdrop {
+  cursor: var(--key);
+}
+
+/* the sheet is one screen tall, only the caller text scrolls */
+main {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 48px 44px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: inset 0 0 0 6px var(--red), inset 0 0 0 12px var(--paper),
+    inset 0 0 0 18px var(--red), inset 0 0 0 24px var(--paper),
+    inset 0 0 0 30px var(--red);
+}
+
+/* paper grain */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- Type ---------- */
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.title,
+#clock {
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.85;
+}
+
+/* ---------- Header ---------- */
+
+.sheet-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 3px solid var(--ink);
+}
+
+.title {
+  margin: 0;
+  color: var(--red);
+  font-size: clamp(36px, 7vw, 88px);
+  /* room for the accent on MARÍAS */
+  line-height: 0.95;
+}
+
+.title-small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-family: "Jost", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 1;
+}
+
+.clock {
+  text-align: right;
+  color: var(--red);
+}
+
+.clock .label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+#clock {
+  /* fixed width so the title doesn't jump when the time changes */
+  display: block;
+  min-width: 3.9em;
+  font-size: clamp(36px, 5vw, 56px);
+  white-space: nowrap;
+}
+
+/* ---------- Footer ---------- */
+
+.sheet-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 12px;
+  margin-top: 24px;
+  border-top: 1px solid var(--ink);
+}
+
+/* ---------- Caller ---------- */
+
+#caller {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#caller-text {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 0 16px;
+  padding-right: 12px;
+  padding-bottom: 28px;
+  /* fades at the bottom so you know there's more */
+  mask-image: linear-gradient(to bottom, black calc(100% - 36px), transparent);
+  max-width: 60ch;
+  font-size: 18px;
+  line-height: 1.55;
+  white-space: pre-line;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+#caller-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--red);
+}
+
+#caller-label::before {
+  content: "";
+  width: 28px;
+  height: 3px;
+  background: var(--red);
+}
+
+/* big red first letter */
+#caller-text::first-letter {
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: 2.6em;
+  line-height: 1;
+  color: var(--red);
+  margin-right: 0.02em;
+}
+
+/* pushes the count and buttons to the bottom */
+.caller-bottom {
+  margin-top: auto;
+}
+
+#suspect-count {
+  margin: 0 0 10px;
+}
+
+#suspect-count:empty {
+  display: none;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* hidden always means hidden */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.ticket {
+  padding: 9px 22px 7px;
+  border: 0;
+  cursor: var(--key-click);
+
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--red);
+
+  box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 5px var(--paper);
+
+  /* the ticket notches on each side */
+  --notch: 7px;
+  mask: radial-gradient(circle var(--notch) at 0 50%, transparent 98%, black)
+      left / 51% 100% no-repeat,
+    radial-gradient(circle var(--notch) at 100% 50%, transparent 98%, black)
+      right / 51% 100% no-repeat;
+
+  transition: transform 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+#next::after {
+  content: " →";
+}
+
+.ticket:hover {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px var(--paper);
+  transform: translateY(-2px);
+}
+
+.ticket:active {
+  transform: translateY(1px);
+}
+
+/* focus ring goes inside, the mask cuts anything outside */
+.ticket:focus-visible {
+  outline: 2px dashed var(--paper);
+  outline-offset: -9px;
+}
+
+/* ¡Lotería! sits on top of the tabla (same grid cell) */
+#tabla,
+#loteria {
+  grid-area: 1 / 1;
+}
+
+#loteria {
+  position: relative;
+  z-index: 3;
+  --notch: 11px;
+  padding: 0.45em 1.2em 0.35em;
+  font-size: clamp(26px, 9cqw, 46px);
+  font-weight: 900;
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 6px var(--red);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+#loteria:hover {
+  color: var(--paper);
+  background: var(--red);
+  box-shadow: inset 0 0 0 4px var(--red), inset 0 0 0 5px var(--paper);
+  animation: none;
+}
+
+#loteria:focus-visible {
+  outline-color: var(--paper);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+/* ---------- Tabla and cards ---------- */
+
+.tabla-area {
+  height: 40vh;
+  height: 40dvh;
+  flex-shrink: 0;
+  margin-top: 20px;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+#tabla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  /* as big as fits, cards are 2:3 */
+  width: min(100cqw - 16px, (100cqh - 16px) * 2 / 3, 480px);
+  /* container here so the stamp can use cqw (on .card it breaks the flip) */
+  container-type: inline-size;
+}
+
+.card {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  perspective: 1000px;
+  transition: transform 0.3s, opacity 0.3s, filter 0.3s, box-shadow 0.3s;
+  touch-action: manipulation;
+}
+
+.card-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card .front {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Lit cards ---------- */
+
+.card.lit {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px -6px rgba(29, 26, 23, 0.45);
+}
+
+/* the other cards fade when one is lit */
+#tabla:has(.card.lit) .card:not(.lit) {
+  opacity: 0.45;
+  filter: saturate(0.4);
+}
+
+/* ---------- Suspect stamp ---------- */
+
+.card.suspect::after {
+  content: "Sospechoso";
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  z-index: 2;
+  padding: 0.8cqw 1.6cqw 0.5cqw;
+
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: 3.6cqw;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--red);
+
+  background: var(--paper);
+  border: 0.4cqw solid var(--red);
+  box-shadow: inset 0 0 0 0.35cqw var(--paper), inset 0 0 0 0.55cqw var(--red);
+
+  /* worn ink */
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  transform: translate(-50%, -50%) rotate(-14deg);
+  animation: stamp 0.25s ease-out;
+}
+
+/* Sospechosa for the women (la_ cards, except La Bandera) */
+.card.suspect[data-card^="la_"]:not([data-card="la_bandera"])::after {
+  content: "Sospechosa";
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-14deg) scale(1);
+  }
+}
+
+/* ---------- Intro ---------- */
+
+/* same frame as the sheet, so nothing moves when it fades */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 64px 0 56px;
+  overflow: hidden;
+  background-color: var(--paper);
+  box-shadow:
+    inset 0 0 0 6px var(--red),
+    inset 0 0 0 12px var(--paper),
+    inset 0 0 0 18px var(--red),
+    inset 0 0 0 24px var(--paper),
+    inset 0 0 0 30px var(--red);
+  transition: background-color 0.6s ease 0.3s;
+}
+
+.intro-head,
+.intro-foot {
+  padding: 0 44px;
+  text-align: center;
+  transition: opacity 0.35s, transform 0.35s;
+}
+
+.intro-title {
+  margin: 8px 0 10px;
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: clamp(44px, 10vw, 132px);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--red);
+}
+
+.intro-date {
+  color: var(--ink);
+  white-space: nowrap;
+  font-size: min(12px, 3.2vw);
+  letter-spacing: 0.15em;
+}
+
+.intro-sub {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+#intro-enter {
+  --notch: 9px;
+  padding: 11px 36px 9px;
+  font-size: 24px;
+}
+
+/* slideshow */
+
+.intro-deck {
+  width: calc(100% - 60px);
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+/* the cards are in here twice, so the loop has no jump */
+.intro-track {
+  display: flex;
+  width: max-content;
+  animation: deck-slide 45s linear infinite;
+}
+
+@keyframes deck-slide {
+  to { transform: translateX(-50%); }
+}
+
+.intro-card {
+  flex-shrink: 0;
+  height: min(36vh, 340px);
+  aspect-ratio: 2 / 3;
+  margin-right: 22px;
+  transform: rotate(var(--tilt));
+}
+
+.intro-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 6px 16px rgba(29, 26, 23, 0.2);
+}
+
+/* dealing the cards */
+
+.intro.leaving {
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.intro.leaving .intro-head {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.intro.leaving .intro-foot {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.intro.leaving .intro-deck {
+  visibility: hidden;
+}
+
+.card.waiting {
+  visibility: hidden;
+}
+
+/* flying copy of a card (made in intro.js) */
+.fly {
+  position: fixed;
+  z-index: 6;
+  perspective: 1000px;
+}
+
+.fly-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.fly img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.fly .back {
+  transform: rotateY(180deg);
+}
+
+/* ---------- Guest register ---------- */
+
+/* paper version of the ticket */
+.ticket-paper {
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 2px var(--ink),
+    inset 0 0 0 4px var(--paper),
+    inset 0 0 0 5px var(--ink);
+}
+
+.ticket-paper:hover {
+  color: var(--paper);
+  background: var(--ink);
+  box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 5px var(--paper);
+}
+
+.ticket-paper:focus-visible {
+  outline-color: var(--ink);
+}
+
+/* red dot = new notes */
+.ticket-paper.has-new::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 8px 2px 0;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: middle;
+}
+
+#register {
+  width: min(760px, 100% - 32px);
+  height: min(86vh, 900px);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 6px var(--paper),
+    inset 0 0 0 8px var(--red),
+    0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+/* flex only when open, or the closed dialog shows */
+#register[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#register::backdrop {
+  background: rgba(29, 26, 23, 0.65);
+}
+
+/* grain again, the page grain doesn't reach the dialog */
+#register::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.register-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 28px 32px 14px;
+  border-bottom: 3px solid var(--ink);
+  margin: 0 22px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.register-title {
+  margin: 6px 0 0;
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 900;
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.register-close {
+  border: 0;
+  background: none;
+  font-size: 34px;
+  line-height: 1;
+  color: var(--ink);
+  cursor: var(--key-click);
+}
+
+.register-close:hover {
+  color: var(--red);
+}
+
+#register button:focus-visible {
+  outline: 2px dashed var(--red);
+  outline-offset: 3px;
+}
+
+.register-tabs {
+  display: flex;
+  gap: 24px;
+  margin: 0 32px;
+  padding-top: 12px;
+}
+
+.register-tabs button {
+  padding: 4px 0 8px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  opacity: 0.55;
+  cursor: var(--key-click);
+}
+
+.register-tabs button.active {
+  opacity: 1;
+  border-bottom-color: var(--red);
+}
+
+/* only this part scrolls. The margin keeps it inside the red line */
+.register-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin: 0 10px 10px;
+  padding: 8px 22px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+}
+
+.no-notes {
+  margin: 6px 0 0;
+  font-style: italic;
+  opacity: 0.6;
+}
+
+/* guests tab */
+
+.guest {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(29, 26, 23, 0.35);
+}
+
+.guest-card {
+  width: 100%;
+  display: block;
+  box-shadow: 0 4px 10px rgba(29, 26, 23, 0.2);
+}
+
+.guest-room {
+  margin: 0;
+  color: var(--red);
+}
+
+.guest-name {
+  margin: 4px 0 0;
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.guest-tag {
+  margin: 2px 0 10px;
+  font-style: italic;
+}
+
+.guest-notes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guest-notes li {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  column-gap: 10px;
+  padding: 7px 0;
+  border-top: 1px dashed rgba(29, 26, 23, 0.25);
+  line-height: 1.45;
+}
+
+.note-time {
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* timeline tab */
+
+.timeline-day {
+  margin: 22px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--ink);
+  color: var(--red);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(29, 26, 23, 0.25);
+}
+
+.entry-time {
+  font-family: "Big Shoulders", "Jost", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--red);
+}
+
+.entry-who {
+  margin: 0 0 3px;
+}
+
+.entry-text {
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Étienne's version */
+.entry.is-version {
+  padding-left: 12px;
+  border-left: 3px solid var(--red);
+  background: rgba(216, 15, 15, 0.05);
+}
+
+.entry.is-version .entry-who {
+  color: var(--red);
+}
+
+.entry.is-version .entry-text {
+  font-style: italic;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card-inner,
+  .ticket {
+    transition: none;
+  }
+
+  #loteria,
+  .card.suspect::after,
+  .intro-track {
+    animation: none;
+  }
+}
+
+/* ---------- Screen sizes (keep these last) ---------- */
+
+/* laptop: text on the left, tabla on the right */
+@media (min-width: 800px) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 48px;
+  }
+
+  .sheet-top {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #caller {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .sheet-bottom {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .tabla-area {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    height: auto;
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: clamp(36px, 4.6vw, 88px);
+    white-space: nowrap;
+  }
+
+  #clock {
+    font-size: clamp(28px, 3.4vw, 56px);
+  }
+}
+
+/* phones */
+@media (max-width: 799px) {
+  main {
+    padding: 42px 40px;
+  }
+
+  .sheet-bottom {
+    display: none;
+  }
+
+  .sheet-top {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .title-small {
+    font-size: 11px;
+  }
+
+  .title {
+    font-size: 28px;
+    white-space: nowrap;
+  }
+
+  #clock {
+    font-size: 24px;
+  }
+
+  #caller-label {
+    margin-bottom: 8px;
+  }
+
+  #caller-text {
+    font-size: 16px;
+  }
+
+  .ticket {
+    padding: 8px 20px 6px;
+    font-size: 16px;
+  }
+
+  .tabla-area {
+    height: 36vh;
+    height: 36dvh;
+    margin-top: 12px;
+  }
+
+  #register {
+    width: calc(100% - 16px);
+    height: calc(100dvh - 16px);
+  }
+
+  .register-top {
+    margin: 0 14px;
+    padding-top: 20px;
+  }
+
+  .register-tabs {
+    margin: 0 20px;
+  }
+
+  .register-body {
+    padding: 4px 10px 18px;
+  }
+
+  .guest {
+    grid-template-columns: 56px 1fr;
+    gap: 12px;
+  }
+
+  .guest-name {
+    font-size: 22px;
+  }
+
+  .guest-notes li {
+    grid-template-columns: 1fr;
+  }
+
+  .note-time {
+    grid-row: auto;
+  }
+
+  .entry {
+    grid-template-columns: 64px 1fr;
+    gap: 10px;
+  }
+
+  .entry-time {
+    font-size: 18px;
+  }
+}
