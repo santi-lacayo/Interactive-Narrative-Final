@@ -228,7 +228,7 @@ const STORY = {
     {
       text: "If you run out of suspicions or cards without a line, the official report will be the only version anyone remembers.",
     },
-    { text: "Read the guest register. Their times don't always match." },
+    { text: "Read the guest register. Their stories don't always match." },
   ],
 
   between: [
