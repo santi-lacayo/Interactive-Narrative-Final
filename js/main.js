@@ -79,14 +79,13 @@ function makeRound(round) {
 }
 
 function formatTime(time) {
-  const parts = time.split(" "); // "Sat 08:45" becomes ["Sat", "08:45"]
+  const parts = time.split(" ");
   const hm = parts[1].split(":");
   let hour = Number(hm[0]);
   const minutes = hm[1];
 
   const ampm = hour < 12 ? "am" : "pm";
 
-  // 13 becomes 1, 0 becomes 12
   hour = hour % 12;
   if (hour === 0) {
     hour = 12;
@@ -111,7 +110,6 @@ ${fragment.text}`;
     drawnCards.push(current.draw);
   }
 
-  // add it to the guest register
   addNote({
     who: current.draw,
     time: fragment.time,
@@ -120,7 +118,7 @@ ${fragment.text}`;
   });
 }
 
-// double click = two clicks on the same card within 350ms
+// double click
 let lastClickId = null;
 let lastClickTime = 0;
 
@@ -205,7 +203,7 @@ function endGame(key, ids) {
     card.classList.add("flipped", "accused");
   });
 
-  // swap in the ending, then the report and history
+  // ending, report, history
   script = STORY.endings[key].concat(STORY.report, STORY.history);
   step = 0;
   nextButton.hidden = false;
@@ -224,7 +222,6 @@ let script = STORY.intro.concat(
 nextButton.addEventListener("click", function () {
   if (step >= script.length) {
     if (!gameOver) {
-      // cards ran out, nobody called it
       endGame("official", []);
       return;
     }
@@ -261,7 +258,6 @@ nextButton.addEventListener("click", function () {
       card.classList.add("lit");
     });
   }
-  // Étienne's version notes for the register
   if (current.notes) {
     current.notes.forEach(function (note) {
       addNote(note);

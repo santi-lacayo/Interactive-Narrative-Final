@@ -1,5 +1,4 @@
-// Guest register. Every fragment you read is saved here as a note:
-// { who: "la_dama", time: "Sat 08:00", text: "...", source: "Round 1" }
+// guest register
 const notes = [];
 
 const ETIENNE_VERSION = "Étienne's version";
@@ -13,8 +12,6 @@ const guestsView = document.querySelector("#register-guests");
 const timelineView = document.querySelector("#register-timeline");
 const registerBody = document.querySelector(".register-body");
 
-// main.js calls this
-
 function addNote(note) {
   const alreadyThere = notes.some(function (n) {
     return n.who === note.who && n.time === note.time && n.text === note.text;
@@ -24,11 +21,9 @@ function addNote(note) {
   }
 
   notes.push(note);
-  // red dot on the button
   registerOpenButton.classList.add("has-new");
 }
 
-// sorting the text also sorts by time ("Fri 23:30" comes before "Sat 07:00")
 function sortByTime(list) {
   return list.slice().sort(function (a, b) {
     return a.time.localeCompare(b.time);
@@ -45,7 +40,6 @@ function renderGuests() {
   guestsView.innerHTML = byRoom
     .map(function (id) {
       const card = STORY.cards[id];
-      // Étienne's version only shows in the timeline
       const theirNotes = sortByTime(
         notes.filter(function (note) {
           return note.who === id && note.source !== ETIENNE_VERSION;
@@ -94,7 +88,6 @@ function renderTimeline() {
       const card = STORY.cards[note.who];
       const isVersion = note.source === ETIENNE_VERSION;
 
-      // new heading when the day changes
       const day = note.time.split(" ")[0];
       let dayHeading = "";
       if (day !== lastDay) {
@@ -113,8 +106,6 @@ function renderTimeline() {
     })
     .join("");
 }
-
-// open, close and tabs
 
 function showTab(which) {
   const guests = which === "guests";
@@ -139,7 +130,6 @@ document.querySelector("#register-close").addEventListener("click", function () 
   register.close();
 });
 
-// click outside to close
 register.addEventListener("click", function (event) {
   if (event.target === register) {
     register.close();

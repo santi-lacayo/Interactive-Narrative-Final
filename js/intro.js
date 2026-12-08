@@ -1,4 +1,4 @@
-// Intro: the cards slide by, and Entrar deals them onto the tabla.
+// intro
 
 const introScreen = document.querySelector("#intro");
 const introTrack = document.querySelector(".intro-track");
@@ -8,13 +8,11 @@ const gameSheet = document.querySelector("main");
 const DEAL_TIME = 900; // ms
 const DEAL_GAP = 110;
 
-// the cards go in twice so the slideshow can loop without a jump
 const deckOrder = STORY.tabla.concat(STORY.tabla);
 
 deckOrder.forEach(function (id, i) {
   const holder = document.createElement("div");
   holder.className = "intro-card";
-  // data-deck, not data-card, so flipCard() doesn't grab these
   holder.dataset.deck = id;
   holder.style.setProperty("--tilt", i % 2 === 0 ? "-3deg" : "3deg");
 
@@ -32,7 +30,6 @@ introEnterButton.focus();
 introEnterButton.addEventListener("click", function () {
   introEnterButton.disabled = true;
 
-  // skip the animation if reduced motion is on
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reduceMotion) {
     finishIntro();
@@ -53,7 +50,6 @@ function finishIntro() {
   gameSheet.inert = false;
 }
 
-// use the copy closest to the middle of the screen
 function pickDeckCard(id) {
   const copies = document.querySelectorAll(`.intro-card[data-deck="${id}"]`);
   const middle = window.innerWidth / 2;
@@ -72,8 +68,7 @@ function pickDeckCard(id) {
   return best;
 }
 
-// flies a copy of the card from the slideshow to its spot on the tabla
-// (measure start and end, put the copy at the end, animate it from the start)
+// fly a card to the tabla
 function dealCard(id, delay) {
   const start = pickDeckCard(id);
   const target = document.querySelector(`#tabla [data-card="${id}"]`);
@@ -81,7 +76,6 @@ function dealCard(id, delay) {
   const startBox = start.getBoundingClientRect();
   const endBox = target.getBoundingClientRect();
 
-  // hide the real card until the copy lands
   target.classList.add("waiting");
 
   const fly = document.createElement("div");
@@ -102,7 +96,6 @@ function dealCard(id, delay) {
   const scale = start.offsetWidth / endBox.width;
   const tilt = start.style.getPropertyValue("--tilt");
 
-  // fill "backwards" = wait at the start during the delay
   const timing = {
     duration: DEAL_TIME,
     delay: delay,
@@ -118,13 +111,11 @@ function dealCard(id, delay) {
     timing
   );
 
-  // flip it while it flies
   fly.querySelector(".fly-inner").animate(
     [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }],
     { ...timing, fill: "both" }
   );
 
-  // landed
   setTimeout(function () {
     target.classList.remove("waiting");
     fly.remove();
